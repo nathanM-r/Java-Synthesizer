@@ -272,7 +272,7 @@ public class Menu implements Runnable {
             return null;
         }
 
-        if(choice < 1 || choice > types.length + 1)
+        if(choice < 1 || choice > types.length)
         {
             System.out.println("Invalid Input");
             return null;
