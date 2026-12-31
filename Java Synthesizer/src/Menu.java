@@ -53,8 +53,11 @@ public class Menu implements Runnable {
                     break;
                 case 5:
                     Arpeggio arpeggio = createArpeggio();
-                    arpList.add(arpeggio);
-                    arpeggio.preview();
+                    if(arpeggio != null)
+                    {
+                        arpList.add(arpeggio);
+                        arpeggio.preview();
+                    }
                     break;
                 case 6:
                     arpeggioMenu();
@@ -306,8 +309,18 @@ public class Menu implements Runnable {
 
             System.out.print("Frequency: ");
             double freq = chooseNote();
-            
+
+            if(freq == 0.0)
+            {
+                return null;
+            }
+
             ArpeggioStorage type = chooseArpType();
+
+            if(type == null)
+            {
+                return null;
+            }
 
             System.out.print("Name (no spaces): ");
             String name = scanner.next();
@@ -332,7 +345,7 @@ public class Menu implements Runnable {
             return 0.0;
         }
 
-        if(choice < 1 || choice > notes.length + 1)
+        if(choice < 1 || choice > notes.length)
         {
             System.out.println("Invalid Input");
             return 0.0;
@@ -352,7 +365,7 @@ public class Menu implements Runnable {
         System.out.print("Selected: ");
         int choice = scanner.nextInt();
 
-        if(choice < 1 || choice > types.length + 1)
+        if(choice < 1 || choice > types.length)
         {
             System.out.println("Invalid Input");
             return null;
